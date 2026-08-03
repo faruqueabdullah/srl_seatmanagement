@@ -1,16 +1,17 @@
 import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
+import Authprovider from "@/contexts/AuthContext";
 
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
-  display:"swap"
+  display: "swap"
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  display:"swap"
+  display: "swap"
 });
 
 export const metadata = {
@@ -24,7 +25,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${roboto.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Authprovider>
+          {children}
+        </Authprovider>
+
+      </body>
     </html>
   );
 }

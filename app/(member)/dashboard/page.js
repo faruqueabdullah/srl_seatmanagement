@@ -1,5 +1,6 @@
 
-function dashboard() {
+function Dashboard() {
+
   return (
     <div>
       This is the user dashbaord.
@@ -7,4 +8,4 @@ function dashboard() {
   )
 }
 
-export default dashboard
+export default Dashboard;

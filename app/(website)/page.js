@@ -1,3 +1,4 @@
+import app from '@/firebase/config'
 import React from 'react'
 
 function page() {
