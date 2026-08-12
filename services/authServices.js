@@ -1,3 +1,4 @@
+import { firebaseLogin } from "@/firebase/auth"
 
 export const loginUser = async (email, password) => {
   try {

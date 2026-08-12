@@ -22,7 +22,7 @@ export const firebaseLogout = async()=>{
   return await signOut(auth)
 }
 
-// check user
+// check current user
 export const observeAuthState = async (callback)=>{
   return await onAuthStateChanged(auth, callback)
 }

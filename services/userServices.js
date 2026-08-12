@@ -1,5 +1,5 @@
-import { firebaseLogin, firebaseRegister } from "@/firebase/auth"
-import { createUserDocument } from "@/firebase/fireStore"
+import { firebaseRegister } from "@/firebase/auth"
+import { createUserDocument, getAllmembers, updateMember } from "@/firebase/firestore/user"
 
 export const registerUser = async (formData) => {
   try {
@@ -19,4 +19,35 @@ export const registerUser = async (formData) => {
   }
 }
 
+// getting all members data
+export const fetchMembersData = async ()=>{
+  return await getAllmembers()
+}
 
+// update a single member
+export const updateUser = async (id, data)=>{
+  await updateMember(id, data)
+}
+
+
+// calling API to create a new member
+export const createMember = async (memberData, currentUser) => {
+  const token = await currentUser.getIdToken();
+
+  const response = await fetch("/api/admin/members", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(memberData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create member");
+  }
+
+  return data;
+};

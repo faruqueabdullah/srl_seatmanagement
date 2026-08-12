@@ -73,12 +73,12 @@ function LoginForm({ formData, handleChange, handleSubmit, errors, loading, seeP
                 />
                 {seePassword ? (
                   <FiEye
-                    className="absolute top-3 right-2"
+                    className="absolute top-3 right-3"
                     onClick={() => setSeePassword((prev) => !prev)}
                   />
                 ) : (
                   <FiEyeOff
-                    className="absolute top-3 right-2"
+                    className="absolute top-3 right-3"
                     onClick={() => setSeePassword((prev) => !prev)}
                   />
                 )}

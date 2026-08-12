@@ -22,7 +22,7 @@ function ProtectedRoutes({ children }) {
     return null;
   }
 
-  return <>{children}</>;
+  return children;
 }
 
 export default ProtectedRoutes;

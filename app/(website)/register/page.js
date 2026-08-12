@@ -20,6 +20,8 @@ function Register() {
   const [seePassword, setSeePassword] = useState(false)
   const router = useRouter()
 
+  console.log(formData)
+
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))

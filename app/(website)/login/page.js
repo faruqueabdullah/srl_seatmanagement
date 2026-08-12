@@ -11,21 +11,22 @@ function Login() {
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const [errors, setError] = useState({})
-   const [seePassword, setSeePassword] = useState(false)
+  const [seePassword, setSeePassword] = useState(false)
 
-  // isValidate is true in the AuthContext but false here, why/
-
-  const { isValidate, currentUser } = useAuth()
+  const { currentUser, userDetails } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
-    if (currentUser?.uid) {
-      // router.replace("/dashboard")
+    if (!currentUser || !userDetails) return
+    if (userDetails.role === 'admin') {
+      router.replace("/admin/dashboard")
+    } else if (userDetails.role === 'member') {
+      router.replace("/dashboard")
     }
-  }, [currentUser?.uid])
+  }, [currentUser, userDetails, router])
 
   // console.log(isValidate)
-  // console.log(currentUser)
+  // console.log(userDetails)
 
   const handleChange = (e) => {
 
@@ -33,7 +34,7 @@ function Login() {
     name === "email" && setEmail(value)
     name === "password" && setPassword(value)
 
-    setError(prev=>({...prev, [name]:"" }))
+    setError(prev => ({ ...prev, [name]: "" }))
   }
 
   const validate = () => {
@@ -52,26 +53,33 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!validate()) return
     setLoading(true)
 
     // cheking for user details (send user credentials to database)
     try {
       await loginUser(email, password)
+
+      setEmail("")
+      setPassword("")
     } catch (error) {
       console.log(error)
     } finally {
       setLoading(false)
     }
 
-    setEmail("")
-    setPassword("")
-
   }
 
   return (
-    <LoginForm formData={{ email, password }} handleChange={handleChange} handleSubmit={handleSubmit} loading={loading} errors={errors} seePassword={seePassword} setSeePassword={setSeePassword}/>
+    <LoginForm
+      formData={{ email, password }}
+      handleChange={handleChange}
+      handleSubmit={handleSubmit}
+      loading={loading}
+      errors={errors}
+      seePassword={seePassword}
+      setSeePassword={setSeePassword} />
   )
 }
 

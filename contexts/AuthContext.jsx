@@ -1,6 +1,6 @@
 "use client";
 import { observeAuthState } from "@/firebase/auth";
-import { getUserDocument } from "@/firebase/fireStore";
+import { getUserDocument } from "@/firebase/firestore/user";
 import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
@@ -30,7 +30,7 @@ function Authprovider({ children }) {
   }, []);
   
   const isAuthenticated = !!currentUser; // true or false
-  console.log("isAuthenticated:", isAuthenticated);
+  // console.log(" current user : ", currentUser);
 
   return (
     <AuthContext.Provider
