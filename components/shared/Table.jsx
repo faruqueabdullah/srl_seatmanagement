@@ -1,11 +1,11 @@
 import { DataGrid } from "@mui/x-data-grid";
 
-export const Table = ({ members, columns }) => {
+export const Table = ({ rows, columns }) => {
   return (
     <DataGrid
-      rows={members}
+      rows={rows}
       columns={columns}
-      getRowId={(row) => row.uid}
+      getRowId={(row) => row.uid || row.id}
       initialState={{
         pagination: { paginationModel: { pageSize: 10 } },
       }}

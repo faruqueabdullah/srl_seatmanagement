@@ -197,7 +197,7 @@ export default function MembersPage() {
           </button>
         }
       />
-      <Table members={memberList} columns={columns} />
+      <Table rows={memberList} columns={columns} />
       {openDrawer && (
         <DrawerMember
           openDrawer={openDrawer}
